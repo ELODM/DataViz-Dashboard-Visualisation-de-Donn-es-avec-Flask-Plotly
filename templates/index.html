@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataViz Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">&#9783;</span>
+      <span class="logo-text">DataViz</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active">
+        <span class="nav-icon">&#9688;</span> Overview
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">&#9650;</span> Analytics
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">&#9781;</span> Reports
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">&#9881;</span> Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-dot"></div>
+      <span>Live Data</span>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="page-title">Dashboard</h1>
+        <span class="page-subtitle" id="last-updated">Updated just now</span>
+      </div>
+      <div class="header-actions">
+        <!-- Upload -->
+        <label class="btn btn-secondary" for="file-input" title="Upload CSV / XLSX / JSON">
+          &#8679; Upload Data
+          <input type="file" id="file-input" accept=".csv,.xlsx,.json" hidden />
+        </label>
+        <button class="btn btn-primary" id="refresh-btn">&#8635; Refresh</button>
+      </div>
+    </header>
+
+    <!-- Upload status banner -->
+    <div id="upload-banner" class="upload-banner hidden"></div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Sales</div>
+        <div class="kpi-value" id="kpi-sales">{{ kpis.total_sales }}</div>
+        <div class="kpi-trend positive">&#8679; vs last period</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Revenue / Day</div>
+        <div class="kpi-value" id="kpi-revenue">{{ kpis.avg_revenue }}</div>
+        <div class="kpi-trend positive">&#8679; trending up</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Peak Users</div>
+        <div class="kpi-value" id="kpi-users">{{ kpis.peak_users }}</div>
+        <div class="kpi-trend neutral">&#8594; stable</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Data Points</div>
+        <div class="kpi-value" id="kpi-points">{{ kpis.data_points }}</div>
+        <div class="kpi-trend neutral">&#8594; current dataset</div>
+      </div>
+    </section>
+
+    <!-- Chart type selector -->
+    <div class="chart-controls">
+      <button class="chart-tab active" data-chart="line">Line</button>
+      <button class="chart-tab" data-chart="bar">Bar</button>
+      <button class="chart-tab" data-chart="pie">Pie</button>
+      <button class="chart-tab" data-chart="scatter">Scatter</button>
+    </div>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <div class="chart-card wide">
+        <div id="chart-line" class="plotly-chart"></div>
+      </div>
+      <div class="chart-card wide">
+        <div id="chart-bar" class="plotly-chart"></div>
+      </div>
+      <div class="chart-card">
+        <div id="chart-pie" class="plotly-chart"></div>
+      </div>
+      <div class="chart-card">
+        <div id="chart-scatter" class="plotly-chart"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inline chart data from Flask -->
+  <script>
+    window.CHARTS = {
+      line:    {{ charts.line    | safe }},
+      bar:     {{ charts.bar    | safe }},
+      pie:     {{ charts.pie    | safe }},
+      scatter: {{ charts.scatter | safe }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
